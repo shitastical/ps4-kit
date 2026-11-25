@@ -129,6 +129,11 @@ measurement FTP 2121 and the kernel log on 3232 were the only open ports, and th
 Installer and BinLoader ports were closed. The 60 MB upload takes under a second at the measured
 75–85 MB/s, so the two XMB steps dominate an iteration, not the transfer.
 
+Those steps are now owned by the canonical
+[ps4-slopvisor](https://github.com/iHaiDeeZ/ps4-slopvisor) service, not a ps4-kit copy: one MCP
+install/launch/log sequence replaces the two XMB steps. The measurements below are retained as the
+baseline that motivated it.
+
 Fetch the tail of the trace without downloading the whole file:
 
 ```python

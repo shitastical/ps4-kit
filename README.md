@@ -72,6 +72,12 @@ and watchdog instrumentation, and the retry loops that hide behind the first fai
 the game image — assets on `/data`, an eboot-only package, and the console's content-ID install
 rules (including what does not work: version bumps and hand-swapped `app.pkg`).
 
+**Slopvisor** is its own repository, not part of ps4-kit:
+<https://github.com/iHaiDeeZ/ps4-slopvisor> (local checkout
+`/home/leo/Desktop/ps4-slopvisor`). It is the resident console service plus the
+MCP server that installs, launches, waits for, and reads logs from a port. Keep
+ps4-kit free of copies of its source or payload.
+
 ## License
 
 MIT (`LICENSE`). The Mesa patches are under Mesa's own MIT license, and `runtime/third_party/dlmalloc`

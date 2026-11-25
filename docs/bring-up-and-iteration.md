@@ -166,6 +166,9 @@ free.
    eboot-only package before the next iteration; otherwise every test burns a full install.
 6. Verify the data root actually exists on the console before launching (a missing
    `/data/stk/data` looks like a black screen too).
+7. Still installing and launching by hand every cycle? Use the canonical
+   [ps4-slopvisor](https://github.com/iHaiDeeZ/ps4-slopvisor) service, not a ps4-kit copy. Its
+   build-numbered payload and MCP server own the 9090/FTP install, launch and log loop.
 
 ## 5. GPU faults and the black screen after closing
 
