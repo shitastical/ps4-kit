@@ -36,8 +36,28 @@
  * uncontended path is the same single atomic operation as before (trylock instead of lock). */
 #include <pthread.h>
 __attribute__((tls_model("initial-exec"))) _Thread_local unsigned ps4_heap_lock_waits;
+/* Some emulators HLE pthread_mutex_trylock as a stub that returns 0 without taking the lock
+ * (shadPS4 0.12 does), which would let every thread into the heap at once: the first two
+ * allocating threads corrupt it and dlmalloc aborts. A trylock on a mutex this thread already
+ * holds must fail, so probe once and only take the fast path when it reports correctly. On real
+ * hardware this costs two uncontended calls at startup and nothing afterwards. */
+static int ps4_trylock_is_real(void) {
+  static int cached = -1;
+  if (cached < 0) {
+    pthread_mutex_t probe = PTHREAD_MUTEX_INITIALIZER;
+    const int first = pthread_mutex_trylock(&probe);
+    int second = -1;
+    if (first == 0) {
+      second = pthread_mutex_trylock(&probe);
+      pthread_mutex_unlock(&probe);
+    }
+    cached = (first == 0 && second != 0);
+  }
+  return cached;
+}
+
 static inline int ps4_heap_lock(pthread_mutex_t* lk) {
-  if (pthread_mutex_trylock(lk) == 0)
+  if (ps4_trylock_is_real() && pthread_mutex_trylock(lk) == 0)
     return 0;
   ps4_heap_lock_waits++;
   return pthread_mutex_lock(lk);

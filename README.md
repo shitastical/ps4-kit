@@ -72,6 +72,11 @@ and watchdog instrumentation, and the retry loops that hide behind the first fai
 the game image — assets on `/data`, an eboot-only package, and the console's content-ID install
 rules (including what does not work: version bumps and hand-swapped `app.pkg`).
 
+`docs/shadps4-cpu-iteration.md`: the host-side loop that turns a CPU/recompiler/HLE crash into a
+15-second run with a guest RIP, registers and memory to inspect — and the boundary it cannot
+cross (Vulkan/RADV/VideoOut, thread priorities, Jaguar timing). Use shadPS4 for the CPU half; the
+console is still the only GPU proof.
+
 **Slopvisor** is its own repository, not part of ps4-kit:
 <https://github.com/iHaiDeeZ/ps4-slopvisor> (local checkout
 `/home/leo/Desktop/ps4-slopvisor`). It is the resident console service plus the
